@@ -222,6 +222,15 @@
     scrollTrigger: { trigger: ".giant", start: "top 70%", end: "center 60%", scrub: true },
   });
 
+  /* ---------------- Nav colour over light sections ---------------- */
+  const navEl = document.querySelector(".nav");
+  const lightTriggers = [];
+  const paintNav = () => navEl.classList.toggle("is-dark", lightTriggers.some((t) => t.isActive));
+  document.querySelectorAll(".rise, .acc, .proj, .bar").forEach((sec) => {
+    const trg = sec.parentElement.classList.contains("pin-spacer") ? sec.parentElement : sec;
+    lightTriggers.push(ScrollTrigger.create({ trigger: trg, start: "top 40px", end: "bottom 40px", onToggle: paintNav }));
+  });
+
   /* ---------------- 8. Footer ---------------- */
   gsap.from(".foot__h, .foot__contact > *", {
     y: 40, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.06,

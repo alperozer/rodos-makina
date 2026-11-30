@@ -44,7 +44,7 @@ SERVICES = [
         "alt": "Paslanmaz çelik motor bloğu detayı", "alt2": "Motor mekanizması yakın plan",
         "lead_tr": "Marin dizel motorlarda periyodik bakım, arıza tespiti ve revizyon; üretici prosedürlerine uygun olarak.",
         "lead_en": "Periodic servicing, fault diagnosis and overhaul of marine diesel engines, in line with manufacturer procedures.",
-        "tags": ["Yanmar", "FPT", "Volvo Penta", "Solé Diesel"],
+        "tags": ["Yanmar", "FPT"],
         "items": [
             ("Periyodik bakım: yağ, filtre, impeller, kayış", "Periodic servicing: oil, filters, impeller, belts"),
             ("Arıza tespiti ve elektronik diagnostik", "Fault finding and electronic diagnostics"),
@@ -69,7 +69,7 @@ SERVICES = [
         "alt": "Kırmızı-siyah jeneratör ünitesi", "alt2": "Makine üzerinde çalışan teknisyen",
         "lead_tr": "Tekne jeneratörlerinin periyodik bakımı, arıza onarımı ve montaj hizmetleri.",
         "lead_en": "Periodic servicing, fault repair and installation of onboard generators.",
-        "tags": ["Solé Diesel", "Genset", "AVR"],
+        "tags": ["Genset", "AVR"],
         "items": [
             ("Periyodik bakım ve yük testi", "Periodic servicing and load testing"),
             ("Voltaj, frekans ve çalışmama arızaları", "Voltage, frequency and no-start faults"),
@@ -191,8 +191,8 @@ SERVICES = [
 
 GENERAL_FAQ = [
     ("Hangi bölgelere hizmet veriyorsunuz?", "Which areas do you cover?",
-     "Merkezimiz Teos Marina çekek sahasıdır. Sığacık ve çevresindeki teknelere hizmet veriyoruz; uzak noktalar için lütfen arayın.",
-     "We are based at the Teos Marina boatyard and serve boats in Sığacık and the surrounding area; for other locations please call."),
+     "Merkezimiz Sığacık'tadır (Akkum Caddesi 4/26C). Teos Marina ve çevresindeki teknelere hizmet veriyoruz; uzak noktalar için lütfen arayın.",
+     "We are based in Sığacık (Akkum Caddesi 4/26C) and serve boats at Teos Marina and the surrounding area; for other locations please call."),
     ("Yabancı tekne sahiplerine hizmet veriyor musunuz?", "Do you work with foreign boat owners?",
      "Evet. İletişim ve teklifleri İngilizce de yürütebiliriz.",
      "Yes. We can handle communication and quotes in English."),
@@ -434,16 +434,20 @@ HEAD = '''<!doctype html>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1724'/%3E%3Cpath d='M20 46V18h13a9 9 0 0 1 0 18H20m13 0 11 10' stroke='%23FF5A2C' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script type="application/ld+json">
-  {{"@context":"https://schema.org","@type":"AutoRepair","name":"Rodos Makina","url":"{site}","email":"info@rodosmakina.com","telephone":"+90 232 479 08 55","address":{{"@type":"PostalAddress","streetAddress":"Teos Marina Çekek Sahası, Sığacık Mah.","addressLocality":"Seferihisar","addressRegion":"İzmir","addressCountry":"TR"}},"areaServed":"Teos Marina, Sığacık, Seferihisar, İzmir"}}
+  {{"@context":"https://schema.org","@type":"AutoRepair","name":"Rodos Makina","legalName":"Rodos Makina Motor Sanayi ve Ticaret Ltd. Şti.","foundingDate":"1950","sameAs":["https://www.instagram.com/rodosmakina/","https://rodosmakina35.sahibinden.com"],"url":"{site}","email":"info@rodosmakina.com","telephone":"+90 232 479 08 55","address":{{"@type":"PostalAddress","streetAddress":"Akkum Caddesi 4/26C, Sığacık","addressLocality":"Seferihisar","addressRegion":"İzmir","addressCountry":"TR"}},"areaServed":"Teos Marina, Sığacık, Seferihisar, İzmir"}}
   </script>
 </head>
 <body class="{body_class}">
 '''
 
 
+LOGO_RAW = (ROOT / "assets/logo.svg").read_text(encoding="utf-8")
+LOGO = re.sub(r'<svg [^>]*?viewBox="([^"]+)"[^>]*>', r'<svg class="logo" viewBox="\1" aria-hidden="true" focusable="false">', LOGO_RAW, count=1)
+
+
 def assemble(page):
-    header = (SRC / "partials/header.html").read_text(encoding="utf-8").replace("{{NAV_LINKS}}", nav_links(page["active"]))
-    footer = (SRC / "partials/footer.html").read_text(encoding="utf-8").replace("{{FOOTER_SERVICES}}", footer_services())
+    header = (SRC / "partials/header.html").read_text(encoding="utf-8").replace("{{NAV_LINKS}}", nav_links(page["active"])).replace("{{LOGO}}", LOGO)
+    footer = (SRC / "partials/footer.html").read_text(encoding="utf-8").replace("{{FOOTER_SERVICES}}", footer_services()).replace("{{LOGO}}", LOGO)
     head = HEAD.format(
         title=a(page["title"]), desc=a(page["description"]),
         url=f'{SITE}/{"" if page["file"] == "index.html" else page["file"]}',

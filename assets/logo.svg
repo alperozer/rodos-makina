@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 296 794 214" role="img" aria-label="Rodos Makina">
+  <!-- Blue parts use currentColor so the logo can be recoloured (default navy) -->
+  <g fill="#2B2C83" style="fill: var(--logo-ink, #2B2C83)">
+    <text x="22" y="414" font-family="'Times New Roman', Times, 'Libre Baskerville', serif" font-weight="700" font-size="64" textLength="280" lengthAdjust="spacingAndGlyphs">RODOS</text>
+    <text x="458" y="414" font-family="'Times New Roman', Times, 'Libre Baskerville', serif" font-weight="700" font-size="64" textLength="338" lengthAdjust="spacingAndGlyphs">MAKİNA</text>
+    <!-- blue sail / R stroke -->
+    <path d="M286 318 C308 306 332 304 350 311 C376 350 384 426 398 506 C372 480 346 458 318 440 C343 412 350 377 333 343 C322 330 305 322 286 318 Z"/>
+  </g>
+  <g fill="#F07A1A">
+    <!-- orange sail -->
+    <path d="M356 311 C404 322 434 356 436 404 C437 444 424 474 404 496 C392 430 384 360 356 311 Z"/>
+    <!-- underline pairs -->
+    <rect x="20" y="428" width="282" height="7"/>
+    <rect x="20" y="441" width="282" height="3.5"/>
+    <rect x="446" y="428" width="74" height="7"/>
+    <rect x="446" y="441" width="74" height="3.5"/>
+  </g>
+  <!-- thin outer arc -->
+  <path d="M374 304 C428 318 455 358 454 404 C453 448 436 480 408 504" fill="none" stroke="#F07A1A" stroke-width="5.5" stroke-linecap="round"/>
+</svg>
