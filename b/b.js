@@ -21,23 +21,28 @@
     ws.forEach((w, i) => w.classList.toggle("on", i < n));
   };
 
-  function setLang(lang) {
+  const LANGS = ["tr", "en", "it", "de", "fr", "el"];
+  const dicts = {};
+  const loadDict = (lang) => {
+    if (lang === "tr" || lang === "en") return Promise.resolve(null);
+    if (!dicts[lang]) dicts[lang] = fetch("../i18n/" + lang + ".json").then((r) => r.json()).catch(() => ({}));
+    return dicts[lang];
+  };
+  function applyLang(lang, dict) {
+    const t = (en) => ((dict && dict[en]) || en).replace("|", " ");
     document.documentElement.lang = lang;
     i18n.forEach((el) => {
       if (lang === "tr") el.innerHTML = el.dataset.tr;
-      else el.textContent = el.dataset.en;
+      else el.textContent = t(el.dataset.en);
     });
     splitWords(manifesto);
     paintWords();
-    document.querySelectorAll(".lang button").forEach((b) => {
-      const on = b.dataset.lang === lang;
-      b.classList.toggle("is-on", on);
-      b.setAttribute("aria-pressed", String(on));
-    });
+    document.querySelectorAll(".lang__select").forEach((sel) => { sel.value = lang; });
     try { localStorage.setItem("rm-b-lang", lang); } catch (e) {}
     if (hasGsap) ScrollTrigger.refresh();
   }
-  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  const setLang = (lang) => loadDict(lang).then((dict) => applyLang(lang, dict));
+  document.querySelectorAll(".lang__select").forEach((sel) => sel.addEventListener("change", () => setLang(sel.value)));
   splitWords(manifesto);
 
   /* ---------------- accordion ---------------- */
@@ -107,7 +112,9 @@
   /* ---------------- saved language ---------------- */
   let saved = null;
   try { saved = localStorage.getItem("rm-b-lang"); } catch (e) {}
-  if (saved === "en") setLang("en");
+  const nav2 = (navigator.language || "tr").toLowerCase().slice(0, 2);
+  const pref = LANGS.includes(saved) ? saved : (LANGS.includes(nav2) ? nav2 : "en");
+  if (pref !== "tr") setLang(pref);
 
   if (!hasGsap || reduce) {
     wordsProgress = 1; paintWords();

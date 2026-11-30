@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=GFS+Didot&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1724'/%3E%3Cpath d='M20 46V18h13a9 9 0 0 1 0 18H20m13 0 11 10' stroke='%23FF5A2C' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script type="application/ld+json">
@@ -48,7 +48,7 @@
   <path d="M374 304 C428 318 455 358 454 404 C453 448 436 480 408 504" fill="none" stroke="#F07A1A" stroke-width="5.5" stroke-linecap="round"/>
 </svg>
 
-        <span class="brand__since mono">1950'den<br>günümüze</span>
+        <span class="brand__since mono" data-en="SINCE 1950">1950'den<br>günümüze</span>
       </a>
 
       <nav class="nav__links" aria-label="Ana menü">
@@ -60,10 +60,17 @@
       </nav>
 
       <div class="nav__actions">
-        <div class="lang" role="group" aria-label="Dil / Language">
-          <button type="button" class="lang__btn is-active" data-lang="tr" aria-pressed="true">TR</button>
-          <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
+        <label class="lang">
+          <span class="sr-only">Dil / Language</span>
+          <select class="lang__select" aria-label="Dil / Language">
+            <option value="tr">TR</option>
+            <option value="en">EN</option>
+            <option value="it">IT</option>
+            <option value="de">DE</option>
+            <option value="fr">FR</option>
+            <option value="el">EL</option>
+          </select>
+        </label>
         <a class="btn btn--signal btn--sm nav__cta" href="tel:+905323115642">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
           <span data-en="Emergency">Acil Servis</span>

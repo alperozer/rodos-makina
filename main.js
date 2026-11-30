@@ -42,20 +42,30 @@
 
   const escape = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  function applyLang(lang) {
+  const LANGS = ["tr", "en", "it", "de", "fr", "el"];
+  const I18N_BASE = (document.documentElement.dataset.i18n || "i18n/");
+  const dicts = {};
+  const loadDict = (lang) => {
+    if (lang === "tr" || lang === "en") return Promise.resolve(null);
+    if (!dicts[lang]) dicts[lang] = fetch(I18N_BASE + lang + ".json").then((r) => r.json()).catch(() => ({}));
+    return dicts[lang];
+  };
+
+  function applyLang(lang, dict) {
+    const t = (en) => (dict && dict[en]) || en;
     doc.lang = lang;
     i18nEls.forEach((el) => {
       if (lang === "tr") { el.innerHTML = el.dataset.tr; return; }
-      const en = el.dataset.en;
-      if (en.includes("|")) {
-        const [a, b] = en.split("|");
-        el.innerHTML = `${escape(a)} <em>${escape(b)}</em>`;
+      const txt = t(el.dataset.en);
+      if (txt.includes("|")) {
+        const [a, b] = txt.split("|");
+        el.innerHTML = `${escape(a.trim())} <em>${escape(b.trim())}</em>`;
       } else {
-        el.textContent = en;
+        el.textContent = txt;
       }
     });
     listEls.forEach((ul) => {
-      const items = (lang === "tr" ? ul.dataset.trList : ul.dataset.enList).split("|");
+      const items = lang === "tr" ? ul.dataset.trList.split("|") : ul.dataset.enList.split("|").map(t);
       [...ul.children].forEach((li, i) => { li.textContent = items[i] || li.textContent; });
     });
     // re-split headings, shown in final state
@@ -65,17 +75,14 @@
     });
     const st = document.getElementById("statement");
     if (st) { splitWords(st); updateStatement(); }
-    document.querySelectorAll(".lang__btn").forEach((b) => {
-      const on = b.dataset.lang === lang;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-pressed", String(on));
-    });
-    document.querySelector(".burger").setAttribute("aria-label", lang === "tr" ? "Menüyü aç" : "Open menu");
+    document.querySelectorAll(".lang__select").forEach((sel) => { sel.value = lang; });
+    document.querySelector(".burger").setAttribute("aria-label", lang === "tr" ? "Menüyü aç" : t("Open menu"));
     try { localStorage.setItem("rm-lang", lang); } catch (e) {}
     if (hasGsap) ScrollTrigger.refresh();
   }
+  const setLanguage = (lang) => loadDict(lang).then((dict) => applyLang(lang, dict));
 
-  document.querySelectorAll(".lang__btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  document.querySelectorAll(".lang__select").forEach((sel) => sel.addEventListener("change", () => setLanguage(sel.value)));
 
   /* ---------------- Nav: solid on scroll, hide on scroll-down ---------------- */
   const nav = document.getElementById("nav");
@@ -267,8 +274,9 @@
   function initLang() {
     let saved = null;
     try { saved = localStorage.getItem("rm-lang"); } catch (e) {}
-    const pref = saved || ((navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en");
-    if (pref === "en") applyLang("en");
+    const nav2 = (navigator.language || "tr").toLowerCase().slice(0, 2);
+    const pref = LANGS.includes(saved) ? saved : (LANGS.includes(nav2) ? nav2 : "en");
+    if (pref !== "tr") setLanguage(pref);
   }
 
   window.addEventListener("load", () => ScrollTrigger.refresh());
