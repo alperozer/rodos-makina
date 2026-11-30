@@ -180,14 +180,15 @@
       scrollTrigger: { trigger: ".rise", start: "top top", end: "+=220%", scrub: 0.6, pin: true, anticipatePin: 1, invalidateOnRefresh: true },
     });
     tl.fromTo(card, { y: () => innerHeight + 40 }, { y: () => -card.offsetHeight - 60, ease: "none", duration: 1 }, 0)
-      .fromTo(card.querySelector("img"), { scale: 1.25 }, { scale: 1, ease: "none", duration: 1 }, 0)
+      .fromTo(card, { rotation: -4 }, { rotation: 3, ease: "none", duration: 1 }, 0)
+      .fromTo(".rise__tag", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.15 }, 0.2)
       .to(".rise__w1", { xPercent: -8, ease: "none", duration: 1 }, 0)
       .to(".rise__w2", { xPercent: 8, ease: "none", duration: 1 }, 0)
       .to(".rise__sub", { opacity: 0, duration: 0.15 }, 0.3)
       .fromTo(".spec > div", { opacity: 0, y: 16 }, { opacity: 1, y: 0, stagger: 0.03, duration: 0.15 }, 0.42);
   });
   mm.add("(max-width: 640px)", () => {
-    gsap.from(".rise__card, .spec > div", {
+    gsap.from(".rise__card, .spec > div, .rise__tag", {
       y: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.06,
       scrollTrigger: { trigger: ".rise", start: "top 70%" },
     });
